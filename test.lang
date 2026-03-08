@@ -1,0 +1,113 @@
+'''
+  Sample program in the custom compiler language
+'''
+
+@int   counter is 0 $
+@float pi      is 3.14159 $
+@bool  flag    is true $
+@long  bignum  is 1000000 $
+fixed @int MAX  is 100 $
+
+@int scores[5] $
+
+func @int factorial ( @int n )
+begin
+    when ( n le 1 ) begin
+        ret 1 $
+    end
+    @int t is n - 1 $
+    @int sub is call factorial ( t ) $
+    ret sub * n $
+end
+
+func @int array_sum ( @int arr, @int size )
+begin
+    @int total is 0 $
+    @int i     is 0 $
+    loop ( i lt size ) begin
+        total += arr $
+        i++ $
+    end
+    ret total $
+end
+
+func @double power ( @double base, @int exp )
+begin
+    @double result is 1 $
+    @int    i      is 0 $
+    loop ( i lt exp ) begin
+        result *= base $
+        i++ $
+    end
+    ret result $
+end
+
+@int x is 10 $
+@int y is 3  $
+
+@int sum_xy  is x + y $
+@int diff_xy is x - y $
+@int prod_xy is x * y $
+@int mod_xy  is x % y $
+@int bits    is x & y $
+@int shifted is x << 2 $
+
+show ( sum_xy )  $
+show ( shifted ) $
+
+@int hexval is hex1F $
+@int octval is oct17 $
+@int binval is bin1010 $
+show ( hexval ) $
+
+counter += 5 $
+counter *= 2 $
+show ( counter ) $
+
+when ( x gt y ) begin
+    show ( "x is greater" ) $
+end otherwise begin
+    show ( "y is greater or equal" ) $
+end
+
+when ( x gt 0 ) begin
+    when ( y gt 0 ) begin
+        show ( "both positive" ) $
+    end
+end
+
+@int i is 0 $
+loop ( i lt 10 ) begin
+    when ( i eq 5 ) begin
+        skip $
+    end
+    when ( i eq 8 ) begin
+        exit $
+    end
+    i++ $
+end
+
+@int count is 0 $
+repeat begin
+    count++ $
+end loop ( count lt 5 ) $
+
+choose ( x ) begin
+    option 10 : show ( "x is ten" )  $
+    option 20 : show ( "x is twenty" ) $
+    def       : show ( "other value" ) $
+end
+
+@int fact5 is call factorial ( 5 ) $
+show ( fact5 ) $
+
+@double p2 is call power ( 2.0, 8 ) $
+show ( p2 ) $
+
+@int sz is getsizeof ( scores ) $
+show ( sz ) $
+
+@bool both   is flag && true $
+@bool either is flag || false $
+show ( both ) $
+show ( either ) $

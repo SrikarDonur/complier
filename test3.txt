@@ -1,0 +1,34 @@
+@int a is 5 $
+@int b is 2 $
+@float f is 1.5 $
+@char c is 'X' $
+
+@int sum is a + b $
+show(sum) $
+
+when (a > b) begin
+    show(a) $
+end otherwise begin
+    show(b) $
+end
+
+@int i is 0 $
+loop (i < 2) begin
+    show(i) $
+    i is i + 1 $
+end
+
+@int arr[2] $
+arr[0] is 10 $
+arr[1] is 20 $
+show(arr[0]) $
+
+@int nums[2] is {1, 2} $
+
+func @int add ( @int x , @int y ) begin
+    @int result is x + y $
+    ret result $
+end
+
+@int answer is call add ( a , sum ) $
+show(answer) $

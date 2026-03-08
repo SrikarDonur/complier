@@ -1,0 +1,32 @@
+@int x is 10 $
+@float y is 3.5 $
+@char c is 'A' $
+
+@int result is x + 5 $
+
+when (x > 5) begin
+    show(x) $
+end otherwise begin
+    show(result) $
+end
+
+@int i is 0 $
+loop (i < 5) begin
+    show(i) $
+    i is i + 1 $
+end
+
+@int arr[5] $
+arr[0] is 10 $
+arr[1] is 20 $
+show(arr[0]) $
+
+@int nums[3] is {1, 2, 3} $
+
+func @int add ( @int a , @int b ) begin
+    @int s is a + b $
+    ret s $
+end
+
+@int ans is call add ( x , result ) $
+show(ans) $
