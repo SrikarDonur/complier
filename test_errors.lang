@@ -1,0 +1,87 @@
+'''
+  Error demonstration file
+  This program has intentional errors to show what the compiler catches
+'''
+
+// --- correct declarations (these should work fine) ---
+@int x is 10 $
+@int y is 5 $
+fixed @int MAX is 100 $
+@bool flag is true $
+@int scores[3] $
+
+// -------------------------------------------------------
+// ERROR 1: Using a variable that was never declared
+// 'z' was never written as @int z is ... anywhere
+// -------------------------------------------------------
+@int result is z + x $
+
+// -------------------------------------------------------
+// ERROR 2: Trying to change a constant
+// MAX was declared with 'fixed' so it cannot be changed
+// -------------------------------------------------------
+MAX is 200 $
+
+// -------------------------------------------------------
+// ERROR 3: Syntax error - missing $ at end
+// Every statement must end with $
+// -------------------------------------------------------
+@int a is 5
+
+// -------------------------------------------------------
+// ERROR 4: Calling a function that doesn't exist
+// 'multiply' was never defined anywhere
+// -------------------------------------------------------
+@int bad is call multiply ( x, y ) $
+
+// -------------------------------------------------------
+// ERROR 5: Wrong number of arguments
+// factorial only takes 1 argument, we are passing 2
+// -------------------------------------------------------
+func @int factorial ( @int n )
+begin
+    when ( n le 1 ) begin
+        ret 1 $
+    end
+    @int t is n - 1 $
+    @int sub is call factorial ( t ) $
+    ret sub * n $
+end
+
+@int wrong is call factorial ( 5, 99 ) $
+
+// -------------------------------------------------------
+// ERROR 6: Using a variable outside its scope
+// 'inner' is declared inside the function, not outside
+// -------------------------------------------------------
+func @int scopetest ( @int val )
+begin
+    @int inner is val * 2 $
+    ret inner $
+end
+
+@int bad2 is inner + 1 $
+
+// -------------------------------------------------------
+// ERROR 7: Undeclared variable inside a loop
+// 'counter' was never declared
+// -------------------------------------------------------
+loop ( counter lt 10 ) begin
+    x += 1 $
+end
+
+// -------------------------------------------------------
+// These below are all correct - to show contrast
+// -------------------------------------------------------
+@int i is 0 $
+loop ( i lt 5 ) begin
+    i++ $
+end
+
+when ( x gt y ) begin
+    show ( "x is bigger" ) $
+end otherwise begin
+    show ( "y is bigger" ) $
+end
+
+show ( x ) $
