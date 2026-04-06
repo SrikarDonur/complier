@@ -3,6 +3,4 @@ graph[bgcolor="#0f172a"];
 node[shape=ellipse,style=filled,fillcolor="#7c3aed",fontcolor="white",color="#a78bfa",fontname="Courier"];
 edge[color="#a78bfa"];
 __main__[label="main",fillcolor="#0369a1"];
-  add[label="add\nret:int\np:2"];
-  add->add;
 }
