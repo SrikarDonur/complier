@@ -1,0 +1,7 @@
+
+int i := 0 ;
+while (i < 5) {
+    say i ;
+    i := i + 1 ;
+}
+ 

@@ -3,10 +3,6 @@ graph[bgcolor="#0f172a"];
 node[shape=record,style=filled,fillcolor="#1e293b",fontcolor="#e2e8f0",color="#38bdf8",fontname="Courier"];
 edge[color="#38bdf8"];
 root[label="{Scope}",fillcolor="#0369a1"];
-  sum_1[label="{sum|int}"];
-  root->sum_1;
-  a_1[label="{a|int}"];
-  root->a_1;
-  b_1[label="{b|int}"];
-  root->b_1;
+  i_1[label="{i|int}"];
+  root->i_1;
 }

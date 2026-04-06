@@ -2,5 +2,14 @@ digraph CFG{
 graph[bgcolor="#0f172a"];
 node[shape=box,style=filled,fillcolor="#1e293b",fontcolor="#e2e8f0",color="#34d399",fontname="Courier"];
 edge[color="#34d399"];
-  B0[label="B0\na = 5\nb = 3\nt0 = a + b\nsum = t0\n..."];
+  B0[label="B0\ni = 0\n"];
+  B0->B1;
+  B1[label="B1\nL0:\nifFalse i \< 5 goto L3\n"];
+  B1->B2[label="T"];
+  B1->B3[label="F"];
+  B2[label="B2\nL1:\nt0 = i + 1\n// peep: i = t0\ngoto L0\n"];
+  B2->B1;
+  B3[label="B3\nL3:\n"];
+  B3->B4;
+  B4[label="B4\nL2:\n"];
 }

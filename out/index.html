@@ -1,18 +1,20 @@
 <!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Compiler Dashboard</title><link rel='stylesheet' href='styles.css'></head><body>
 <nav><span class='brand'>&#x2699; Compiler</span><a href='#' class='active' onclick='show("home",this)'>Overview</a><a href='#' onclick='show("tac",this)'>TAC</a><a href='#' onclick='show("cfg",this)'>CFG</a><a href='#' onclick='show("sym",this)'>Symbols</a><a href='#' onclick='show("call",this)'>Call Graph</a></nav>
-<div id='home' class='page active'><h1>Compilation Overview</h1><div class='sg'><div class='st'><div class='sv'>&#x2705; OK</div><div class='sl'>Status</div></div><div class='st'><div class='sv' style='color:#34d399'>5</div><div class='sl'>TAC Lines</div></div><div class='st'><div class='sv' style='color:#a78bfa'>0</div><div class='sl'>Functions</div></div><div class='st'><div class='sv' style='color:#fb923c'>3</div><div class='sl'>Variables</div></div><div class='st'><div class='sv' style='color:#f472b6'>0</div><div class='sl'>Arrays</div></div></div><div class='card'><h2>Info</h2><p style='color:var(--mu);line-height:1.8'>Language: <b style='color:var(--tx)'>Custom dialect</b><br>Backend: <b style='color:var(--tx)'>TAC + 6-pass Optimizer</b><br>Symbol Table: <b style='color:var(--tx)'>Chained Hash-Map scope chains</b><br>Control Flow: <b style='color:var(--tx)'>Full Backpatching</b></p></div></div>
+<div id='home' class='page active'><h1>Compilation Overview</h1><div class='sg'><div class='st'><div class='sv'>&#x274C; Error</div><div class='sl'>Status</div></div><div class='st'><div class='sv' style='color:#34d399'>8</div><div class='sl'>TAC Lines</div></div><div class='st'><div class='sv' style='color:#a78bfa'>0</div><div class='sl'>Functions</div></div><div class='st'><div class='sv' style='color:#fb923c'>1</div><div class='sl'>Variables</div></div><div class='st'><div class='sv' style='color:#f472b6'>0</div><div class='sl'>Arrays</div></div></div><div class='card'><h2>Info</h2><p style='color:var(--mu);line-height:1.8'>Language: <b style='color:var(--tx)'>Custom dialect</b><br>Backend: <b style='color:var(--tx)'>TAC + 6-pass Optimizer</b><br>Symbol Table: <b style='color:var(--tx)'>Chained Hash-Map scope chains</b><br>Control Flow: <b style='color:var(--tx)'>Full Backpatching</b></p></div></div>
 <div id='tac' class='page'><h1>Three-Address Code</h1><div class='card'><div class='tac'>
-<span class='ln'>   0</span><span class=''>a = 5</span><br>
-<span class='ln'>   1</span><span class=''>b = 3</span><br>
-<span class='ln'>   2</span><span class='tmp'>t0 = a + b</span><br>
-<span class='ln'>   3</span><span class=''>sum = t0</span><br>
-<span class='ln'>   4</span><span class=''>print sum</span><br>
+<span class='ln'>   0</span><span class=''>i = 0</span><br>
+<span class='ln'>   1</span><span class='lbl'>L0:</span><br>
+<span class='ln'>   2</span><span class=''>ifFalse i &lt; 5 goto L3</span><br>
+<span class='ln'>   3</span><span class='lbl'>L1:</span><br>
+<span class='ln'>   4</span><span class='tmp'>t0 = i + 1</span><br>
+<span class='ln'>   5</span><span class='cmt'>// peep: i = t0</span><br>
+<span class='ln'>   6</span><span class='kw'>goto L0</span><br>
+<span class='ln'>   7</span><span class='lbl'>L3:</span><br>
+<span class='ln'>   8</span><span class='lbl'>L2:</span><br>
 </div></div></div>
 <div id='cfg' class='page'><h1>Control Flow Graph</h1><div class='card'><img src='cfg.png' class='gi' alt='CFG' onerror="this.style.display='none';this.nextSibling.style.display='block'"><p style='display:none;color:var(--mu)'>Run: <code>dot -Tpng cfg.dot -o cfg.png</code></p></div></div>
 <div id='sym' class='page'><h1>Symbol Table</h1><div class='card'><img src='symtable.png' class='gi' alt='Sym' onerror="this.style.display='none';this.nextSibling.style.display='block'"><p style='display:none;color:var(--mu)'>Run: <code>dot -Tpng symtable.dot -o symtable.png</code></p></div><div class='card'><table><thead><tr><th>Name</th><th>Type</th><th>Array</th><th>Const</th><th>Scope</th></tr></thead><tbody>
-<tr><td>sum</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
-<tr><td>a</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
-<tr><td>b</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>i</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
 </tbody></table></div></div>
 <div id='call' class='page'><h1>Call Graph</h1><div class='card'><img src='callgraph.png' class='gi' alt='CG' onerror="this.style.display='none';this.nextSibling.style.display='block'"><p style='display:none;color:var(--mu)'>Run: <code>dot -Tpng callgraph.dot -o callgraph.png</code></p></div><div class='card'><table><thead><tr><th>Name</th><th>Return</th><th>Params</th></tr></thead><tbody>
 </tbody></table></div></div>
