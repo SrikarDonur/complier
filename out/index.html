@@ -1,82 +1,108 @@
 <!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Compiler Dashboard</title><link rel='stylesheet' href='styles.css'></head><body>
 <nav><span class='brand'>&#x2699; Compiler</span><a href='#' class='active' onclick='show("home",this)'>Overview</a><a href='#' onclick='show("tac",this)'>TAC</a><a href='#' onclick='show("cfg",this)'>CFG</a><a href='#' onclick='show("sym",this)'>Symbols</a><a href='#' onclick='show("call",this)'>Call Graph</a></nav>
-<div id='home' class='page active'><h1>Compilation Overview</h1><div class='sg'><div class='st'><div class='sv'>&#x274C; Error</div><div class='sl'>Status</div></div><div class='st'><div class='sv' style='color:#34d399'>57</div><div class='sl'>TAC Lines</div></div><div class='st'><div class='sv' style='color:#a78bfa'>2</div><div class='sl'>Functions</div></div><div class='st'><div class='sv' style='color:#fb923c'>9</div><div class='sl'>Variables</div></div><div class='st'><div class='sv' style='color:#f472b6'>1</div><div class='sl'>Arrays</div></div></div><div class='card'><h2>Info</h2><p style='color:var(--mu);line-height:1.8'>Language: <b style='color:var(--tx)'>Custom dialect</b><br>Backend: <b style='color:var(--tx)'>TAC + 6-pass Optimizer</b><br>Symbol Table: <b style='color:var(--tx)'>Chained Hash-Map scope chains</b><br>Control Flow: <b style='color:var(--tx)'>Full Backpatching</b></p></div></div>
+<div id='home' class='page active'><h1>Compilation Overview</h1><div class='sg'><div class='st'><div class='sv'>&#x2705; OK</div><div class='sl'>Status</div></div><div class='st'><div class='sv' style='color:#34d399'>78</div><div class='sl'>TAC Lines</div></div><div class='st'><div class='sv' style='color:#a78bfa'>1</div><div class='sl'>Functions</div></div><div class='st'><div class='sv' style='color:#fb923c'>13</div><div class='sl'>Variables</div></div><div class='st'><div class='sv' style='color:#f472b6'>1</div><div class='sl'>Arrays</div></div></div><div class='card'><h2>Info</h2><p style='color:var(--mu);line-height:1.8'>Language: <b style='color:var(--tx)'>Custom dialect</b><br>Backend: <b style='color:var(--tx)'>TAC + 6-pass Optimizer</b><br>Symbol Table: <b style='color:var(--tx)'>Chained Hash-Map scope chains</b><br>Control Flow: <b style='color:var(--tx)'>Full Backpatching</b></p></div></div>
 <div id='tac' class='page'><h1>Three-Address Code</h1><div class='card'><div class='tac'>
 <span class='ln'>   0</span><span class=''>x = 10</span><br>
-<span class='ln'>   1</span><span class=''>y = 5</span><br>
-<span class='ln'>   2</span><span class=''>MAX = 100</span><br>
-<span class='ln'>   3</span><span class=''>flag = 1</span><br>
-<span class='ln'>   4</span><span class=''>alloc scores[3]</span><br>
-<span class='ln'>   5</span><span class='tmp'>t0 = z + x</span><br>
-<span class='ln'>   6</span><span class=''>result = t0</span><br>
-<span class='ln'>   7</span><span class=''>MAX = 200</span><br>
-<span class='ln'>   8</span><span class='kw'>BeginFunc factorial</span><br>
-<span class='ln'>   9</span><span class=''>PopParam n</span><br>
-<span class='ln'>  10</span><span class=''>ifFalse n &lt;= 1 goto L2</span><br>
-<span class='ln'>  11</span><span class='lbl'>L0:</span><br>
-<span class='ln'>  12</span><span class='kw'>return 1</span><br>
-<span class='ln'>  13</span><span class='kw'>goto L1</span><br>
-<span class='ln'>  14</span><span class='lbl'>L2:</span><br>
-<span class='ln'>  15</span><span class='lbl'>L1:</span><br>
-<span class='ln'>  16</span><span class='tmp'>t1 = n - 1</span><br>
-<span class='ln'>  17</span><span class=''>t = t1</span><br>
-<span class='ln'>  18</span><span class=''>PushParam t</span><br>
-<span class='ln'>  19</span><span class='tmp'>t2 = call factorial</span><br>
-<span class='ln'>  20</span><span class=''>sub = t2</span><br>
-<span class='ln'>  21</span><span class='tmp'>t3 = sub * n</span><br>
-<span class='ln'>  22</span><span class='kw'>return t3</span><br>
-<span class='ln'>  23</span><span class='kw'>EndFunc factorial</span><br>
-<span class='ln'>  24</span><span class=''>PushParam 5</span><br>
-<span class='ln'>  25</span><span class=''>PushParam 99</span><br>
-<span class='ln'>  26</span><span class='tmp'>t4 = call factorial</span><br>
-<span class='ln'>  27</span><span class=''>wrong = t4</span><br>
-<span class='ln'>  28</span><span class='kw'>BeginFunc scopetest</span><br>
-<span class='ln'>  29</span><span class=''>PopParam val</span><br>
-<span class='ln'>  30</span><span class='tmp'>t5 = val &lt;&lt; 1</span><br>
-<span class='ln'>  31</span><span class=''>inner = t5</span><br>
-<span class='ln'>  32</span><span class='kw'>return inner</span><br>
-<span class='ln'>  33</span><span class='kw'>EndFunc scopetest</span><br>
-<span class='ln'>  34</span><span class='tmp'>t6 = inner + 1</span><br>
-<span class='ln'>  35</span><span class=''>bad2 = t6</span><br>
-<span class='ln'>  36</span><span class='lbl'>L3:</span><br>
-<span class='ln'>  37</span><span class=''>ifFalse counter &lt; 10 goto L6</span><br>
-<span class='ln'>  38</span><span class='lbl'>L4:</span><br>
-<span class='ln'>  39</span><span class='cmt'>// id: x = x + 1</span><br>
-<span class='ln'>  40</span><span class='kw'>goto L3</span><br>
-<span class='ln'>  41</span><span class='lbl'>L6:</span><br>
-<span class='ln'>  42</span><span class='lbl'>L5:</span><br>
-<span class='ln'>  43</span><span class=''>i = 0</span><br>
-<span class='ln'>  44</span><span class='lbl'>L7:</span><br>
-<span class='ln'>  45</span><span class=''>ifFalse i &lt; 5 goto L10</span><br>
-<span class='ln'>  46</span><span class='lbl'>L8:</span><br>
-<span class='ln'>  47</span><span class='cmt'>// id: i = i + 1</span><br>
-<span class='ln'>  48</span><span class='kw'>goto L7</span><br>
-<span class='ln'>  49</span><span class='lbl'>L10:</span><br>
-<span class='ln'>  50</span><span class='lbl'>L9:</span><br>
-<span class='ln'>  51</span><span class=''>ifFalse x &gt; y goto L13</span><br>
-<span class='ln'>  52</span><span class='lbl'>L11:</span><br>
-<span class='ln'>  53</span><span class=''>print "x is bigger"</span><br>
-<span class='ln'>  54</span><span class='kw'>goto L12_end</span><br>
-<span class='ln'>  55</span><span class='lbl'>L13:</span><br>
-<span class='ln'>  56</span><span class=''>print "y is bigger"</span><br>
-<span class='ln'>  57</span><span class='lbl'>L14_end:</span><br>
-<span class='ln'>  58</span><span class=''>print x</span><br>
+<span class='ln'>   1</span><span class=''>y = 3.5</span><br>
+<span class='ln'>   2</span><span class=''>c = 'A'</span><br>
+<span class='ln'>   3</span><span class='tmp'>t0 = x + 5</span><br>
+<span class='ln'>   4</span><span class=''>result = t0</span><br>
+<span class='ln'>   5</span><span class='tmp'>t1 = y &lt;&lt; 1</span><br>
+<span class='ln'>   6</span><span class=''>fval = t1</span><br>
+<span class='ln'>   7</span><span class=''>ifFalse x &gt; 5 goto L2</span><br>
+<span class='ln'>   8</span><span class='lbl'>L0:</span><br>
+<span class='ln'>   9</span><span class=''>print x</span><br>
+<span class='ln'>  10</span><span class='kw'>goto L1_end</span><br>
+<span class='ln'>  11</span><span class='lbl'>L2:</span><br>
+<span class='ln'>  12</span><span class=''>print result</span><br>
+<span class='ln'>  13</span><span class='lbl'>L3_end:</span><br>
+<span class='ln'>  14</span><span class=''>ifFalse x &gt; 100 goto L6</span><br>
+<span class='ln'>  15</span><span class='lbl'>L4:</span><br>
+<span class='ln'>  16</span><span class=''>print x</span><br>
+<span class='ln'>  17</span><span class='kw'>goto L5</span><br>
+<span class='ln'>  18</span><span class='lbl'>L6:</span><br>
+<span class='ln'>  19</span><span class='lbl'>L5:</span><br>
+<span class='ln'>  20</span><span class=''>i = 0</span><br>
+<span class='ln'>  21</span><span class='lbl'>L7:</span><br>
+<span class='ln'>  22</span><span class=''>ifFalse i &lt; 5 goto L10</span><br>
+<span class='ln'>  23</span><span class='lbl'>L8:</span><br>
+<span class='ln'>  24</span><span class=''>print i</span><br>
+<span class='ln'>  25</span><span class='tmp'>t2 = i + 1</span><br>
+<span class='ln'>  26</span><span class='cmt'>// peep: i = t2</span><br>
+<span class='ln'>  27</span><span class='kw'>goto L7</span><br>
+<span class='ln'>  28</span><span class='lbl'>L10:</span><br>
+<span class='ln'>  29</span><span class='lbl'>L9:</span><br>
+<span class='ln'>  30</span><span class=''>j = 0</span><br>
+<span class='ln'>  31</span><span class='lbl'>L11:</span><br>
+<span class='ln'>  32</span><span class=''>ifFalse j &gt;= 3 goto L14</span><br>
+<span class='ln'>  33</span><span class='lbl'>L12:</span><br>
+<span class='ln'>  34</span><span class=''>print j</span><br>
+<span class='ln'>  35</span><span class='tmp'>t3 = j + 1</span><br>
+<span class='ln'>  36</span><span class='cmt'>// peep: j = t3</span><br>
+<span class='ln'>  37</span><span class='kw'>goto L11</span><br>
+<span class='ln'>  38</span><span class='lbl'>L14:</span><br>
+<span class='ln'>  39</span><span class='lbl'>L13:</span><br>
+<span class='ln'>  40</span><span class=''>k = 1</span><br>
+<span class='ln'>  41</span><span class='lbl'>L15:</span><br>
+<span class='ln'>  42</span><span class=''>print k</span><br>
+<span class='ln'>  43</span><span class='tmp'>t4 = k + 1</span><br>
+<span class='ln'>  44</span><span class='cmt'>// peep: k = t4</span><br>
+<span class='ln'>  45</span><span class=''>ifFalse k &lt; 4 goto L17</span><br>
+<span class='ln'>  46</span><span class='lbl'>L17:</span><br>
+<span class='ln'>  47</span><span class='lbl'>L16:</span><br>
+<span class='ln'>  48</span><span class=''>n = 0</span><br>
+<span class='ln'>  49</span><span class=''>sum = 0</span><br>
+<span class='ln'>  50</span><span class=''>ifFalse n &lt; 10 goto L21</span><br>
+<span class='ln'>  51</span><span class='tmp'>t5 = n + 1</span><br>
+<span class='ln'>  52</span><span class=''>n = 0</span><br>
+<span class='ln'>  53</span><span class='lbl'>L18_for:</span><br>
+<span class='ln'>  54</span><span class='lbl'>L19:</span><br>
+<span class='ln'>  55</span><span class='tmp'>t6 = sum + n</span><br>
+<span class='ln'>  56</span><span class='cmt'>// peep: sum = t6</span><br>
+<span class='ln'>  57</span><span class=''>n = t5</span><br>
+<span class='ln'>  58</span><span class='kw'>goto L18_for</span><br>
+<span class='ln'>  59</span><span class='lbl'>L21:</span><br>
+<span class='ln'>  60</span><span class='lbl'>L20:</span><br>
+<span class='ln'>  61</span><span class=''>print sum</span><br>
+<span class='ln'>  62</span><span class=''>alloc arr[5]</span><br>
+<span class='ln'>  63</span><span class=''>arr[0] = 10</span><br>
+<span class='ln'>  64</span><span class=''>arr[1] = 20</span><br>
+<span class='ln'>  65</span><span class=''>arr[2] = 30</span><br>
+<span class='ln'>  66</span><span class='tmp'>t7 = arr[0]</span><br>
+<span class='ln'>  67</span><span class=''>print t7</span><br>
+<span class='ln'>  68</span><span class=''>MAX = 100</span><br>
+<span class='ln'>  69</span><span class=''>print MAX</span><br>
+<span class='ln'>  70</span><span class='kw'>BeginFunc add</span><br>
+<span class='ln'>  71</span><span class=''>PopParam a</span><br>
+<span class='ln'>  72</span><span class=''>PopParam b</span><br>
+<span class='ln'>  73</span><span class='tmp'>t8 = a + b</span><br>
+<span class='ln'>  74</span><span class=''>s = t8</span><br>
+<span class='ln'>  75</span><span class='kw'>return s</span><br>
+<span class='ln'>  76</span><span class='kw'>EndFunc add</span><br>
+<span class='ln'>  77</span><span class=''>PushParam x</span><br>
+<span class='ln'>  78</span><span class=''>PushParam result</span><br>
+<span class='ln'>  79</span><span class='tmp'>t9 = call add</span><br>
+<span class='ln'>  80</span><span class=''>ans = t9</span><br>
+<span class='ln'>  81</span><span class=''>print ans</span><br>
 </div></div></div>
 <div id='cfg' class='page'><h1>Control Flow Graph</h1><div class='card'><img src='cfg.png' class='gi' alt='CFG' onerror="this.style.display='none';this.nextSibling.style.display='block'"><p style='display:none;color:var(--mu)'>Run: <code>dot -Tpng cfg.dot -o cfg.png</code></p></div></div>
 <div id='sym' class='page'><h1>Symbol Table</h1><div class='card'><img src='symtable.png' class='gi' alt='Sym' onerror="this.style.display='none';this.nextSibling.style.display='block'"><p style='display:none;color:var(--mu)'>Run: <code>dot -Tpng symtable.dot -o symtable.png</code></p></div><div class='card'><table><thead><tr><th>Name</th><th>Type</th><th>Array</th><th>Const</th><th>Scope</th></tr></thead><tbody>
+<tr><td>ans</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
 <tr><td>MAX</td><td><span class='badge bb'>int</span></td><td>no</td><td>yes</td><td>1</td></tr>
-<tr><td>flag</td><td><span class='badge bb'>bool</span></td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>fval</td><td><span class='badge bb'>float</span></td><td>no</td><td>no</td><td>1</td></tr>
 <tr><td>result</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
-<tr><td>scores</td><td><span class='badge bb'>int</span></td><td>yes</td><td>no</td><td>1</td></tr>
-<tr><td>bad2</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>sum</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>c</td><td><span class='badge bb'>char</span></td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>n</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
 <tr><td>i</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
-<tr><td>wrong</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
-<tr><td>y</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>k</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>j</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>y</td><td><span class='badge bb'>float</span></td><td>no</td><td>no</td><td>1</td></tr>
 <tr><td>x</td><td><span class='badge bb'>int</span></td><td>no</td><td>no</td><td>1</td></tr>
+<tr><td>arr</td><td><span class='badge bb'>int</span></td><td>yes</td><td>no</td><td>1</td></tr>
 </tbody></table></div></div>
 <div id='call' class='page'><h1>Call Graph</h1><div class='card'><img src='callgraph.png' class='gi' alt='CG' onerror="this.style.display='none';this.nextSibling.style.display='block'"><p style='display:none;color:var(--mu)'>Run: <code>dot -Tpng callgraph.dot -o callgraph.png</code></p></div><div class='card'><table><thead><tr><th>Name</th><th>Return</th><th>Params</th></tr></thead><tbody>
-<tr><td><b>scopetest</b></td><td><span class='badge bp'>int</span></td><td>1</td></tr>
-<tr><td><b>factorial</b></td><td><span class='badge bp'>int</span></td><td>1</td></tr>
+<tr><td><b>add</b></td><td><span class='badge bp'>int</span></td><td>2</td></tr>
 </tbody></table></div></div>
 <script>
 function show(id,el){

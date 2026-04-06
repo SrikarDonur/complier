@@ -1,32 +1,77 @@
-@int x is 10 $
-@float y is 3.5 $
-@char c is 'A' $
+// basic variables
+@int x := 10 ;
+@float y := 3.5 ;
+@char c := 'A' ;
 
-@int result is x + 5 $
+// arithmetic
+@int result := x + 5 ;
+@float fval := y * 2.0 ;
 
-when (x > 5) begin
-    show(x) $
-end otherwise begin
-    show(result) $
-end
+// if - else (check / else)
+check (x > 5) {
+    say(x) ;
+} else {
+    say(result) ;
+}
 
-@int i is 0 $
-loop (i < 5) begin
-    show(i) $
-    i is i + 1 $
-end
+// unless - runs when condition is FALSE
+unless (x > 100) {
+    say(x) ;
+}
 
-@int arr[5] $
-arr[0] is 10 $
-arr[1] is 20 $
-show(arr[0]) $
+// while loop
+@int i := 0 ;
+while (i < 5) {
+    say(i) ;
+    i := i + 1 ;
+}
 
-@int nums[3] is {1, 2, 3} $
+// until loop - runs while condition is FALSE
+@int j := 0 ;
+until (j >= 3) {
+    say(j) ;
+    j := j + 1 ;
+}
 
-func @int add ( @int a , @int b ) begin
-    @int s is a + b $
-    ret s $
-end
+// do-while
+@int k := 1 ;
+do {
+    say(k) ;
+    k := k + 1 ;
+} while (k < 4) ;
 
-@int ans is call add ( x , result ) $
-show(ans) $
+// foreach loop
+@int sum := 0 ;
+foreach ( @int n := 0 ; n < 10 ; n++ ) {
+    sum := sum + n ;
+}
+say(sum) ;
+
+// array
+@int arr[5] ;
+arr[0] := 10 ;
+arr[1] := 20 ;
+arr[2] := 30 ;
+say(arr[0]) ;
+
+// array with init
+@int nums[3] := {1, 2, 3} ;
+
+// const
+const @int MAX := 100 ;
+say(MAX) ;
+
+// function definition with define / give
+define @int add ( @int a , @int b ) {
+    @int s := a + b ;
+    give s ;
+}
+
+// function call with invoke
+@int ans := invoke add ( x , result ) ;
+say(ans) ;
+
+// ask for input
+@int userval ;
+ask(userval) ;
+say(userval) ;

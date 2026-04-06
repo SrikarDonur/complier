@@ -1,0 +1,28 @@
+// Simple test program
+
+@int x is 10 $
+@int y is 3 $
+@int result is 0 $
+
+// function to add two numbers
+func @int add ( @int a, @int b )
+begin
+    ret a + b $
+end
+
+// if else
+when ( x gt y ) begin
+    show ( "x is greater" ) $
+end otherwise begin
+    show ( "y is greater" ) $
+end
+
+// loop
+@int i is 0 $
+loop ( i lt 5 ) begin
+    i++ $
+end
+
+// function call
+result is call add ( x, y ) $
+show ( result ) $

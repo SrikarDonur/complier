@@ -19,34 +19,37 @@
 <BLOCK_COMMENT>\n       ;
 <BLOCK_COMMENT>.        ;
 
-"@int"                  { return INT_TYPE; }
-"@float"                { return FLOAT_TYPE; }
-"@char"                 { return CHAR_TYPE; }
-"@double"               { return DOUBLE_TYPE; }
-"@long"                 { return LONG_TYPE; }
-"@short"                { return SHORT_TYPE; }
-"@void"                 { return VOID_TYPE; }
-"@bool"                 { return BOOL_TYPE; }
+"int"                   { return INT_TYPE; }
+"float"                 { return FLOAT_TYPE; }
+"char"                  { return CHAR_TYPE; }
+"double"                { return DOUBLE_TYPE; }
+"long"                  { return LONG_TYPE; }
+"short"                 { return SHORT_TYPE; }
+"void"                  { return VOID_TYPE; }
+"bool"                  { return BOOL_TYPE; }
 
-"is"                    { return IS; }
-"show"                  { return SHOW; }
-"loop"                  { return LOOP; }
-"repeat"                { return REPEAT; }
-"iterate"               { return ITERATE; }
-"when"                  { return WHEN; }
-"otherwise"             { return OTHERWISE; }
-"begin"                 { return BEGIN_TOK; }
-"end"                   { return END_TOK; }
-"func"                  { return FUNC; }
-"ret"                   { return RET; }
-"call"                  { return CALL; }
-"fixed"                 { return CONST_TOK; }
-"choose"                { return SWITCH; }
-"option"                { return CASE_TOK; }
-"def"                   { return DEFAULT_TOK; }
-"exit"                  { return BREAK_TOK; }
-"skip"                  { return CONTINUE_TOK; }
-"getsizeof"             { return SIZEOF; }
+":="                    { return IS; }
+"say"                   { return SHOW; }
+"while"                 { return LOOP; }
+"do"                    { return REPEAT; }
+"foreach"               { return ITERATE; }
+"check"                 { return WHEN; }
+"else"                  { return OTHERWISE; }
+"{"                     { return BEGIN_TOK; }
+"}"                     { return END_TOK; }
+"define"                { return FUNC; }
+"give"                  { return RET; }
+"invoke"                { return CALL; }
+"const"                 { return CONST_TOK; }
+"switch"                { return SWITCH; }
+"case"                  { return CASE_TOK; }
+"default"               { return DEFAULT_TOK; }
+"stop"                  { return BREAK_TOK; }
+"next"                  { return CONTINUE_TOK; }
+"sizeof"                { return SIZEOF; }
+"unless"                { return UNLESS; }
+"until"                 { return UNTIL; }
+"ask"                   { return INPUT; }
 "true"                  { strncpy(yylval.str,"1",255); return NUMBER; }
 "false"                 { strncpy(yylval.str,"0",255); return NUMBER; }
 
@@ -62,8 +65,6 @@
 "*="                    { return MULT_ASN; }
 "/="                    { return DIV_ASN; }
 "%="                    { return MOD_ASN; }
-"&="                    { return BAND_ASN; }
-"|="                    { return BOR_ASN; }
 "++"                    { return INC; }
 "--"                    { return DEC; }
 
@@ -93,13 +94,11 @@
 ")"                     { return RPAREN; }
 "["                     { return LBRACKET; }
 "]"                     { return RBRACKET; }
-"{"                     { return LBRACE; }
-"}"                     { return RBRACE; }
 ","                     { return COMMA; }
-"$"                     { return DOLLAR; }
+";"                     { return DOLLAR; }
 ":"                     { return COLON; }
 
-'[^'\\n]'               { strncpy(yylval.str, yytext, 255); yylval.str[255]=0; return CHARLIT; }
+'[^'\\\n]'              { strncpy(yylval.str, yytext, 255); yylval.str[255]=0; return CHARLIT; }
 '\\[nrt\\0]'            { strncpy(yylval.str, yytext, 255); yylval.str[255]=0; return CHARLIT; }
 \"[^"\n]*\"             { strncpy(yylval.str, yytext, 255); yylval.str[255]=0; return STRING; }
 

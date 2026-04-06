@@ -172,7 +172,7 @@ char for_rhs[MAX_LINE]= "";
 
 /* ── Tokens ─────────────────────────────────────────────────── */
 %token <str> IDENTIFIER NUMBER CHARLIT STRING
-%token IS SHOW LOOP REPEAT ITERATE WHEN OTHERWISE
+%token IS SHOW LOOP REPEAT ITERATE WHEN OTHERWISE UNLESS UNTIL INPUT ASK
 %token BEGIN_TOK END_TOK FUNC RET CALL CONST_TOK
 %token INT_TYPE FLOAT_TYPE CHAR_TYPE DOUBLE_TYPE LONG_TYPE SHORT_TYPE VOID_TYPE BOOL_TYPE
 %token PLUS MINUS MULT DIV MOD
@@ -212,8 +212,8 @@ PROGRAM  : STMTLIST ;
 STMTLIST : STMTLIST STMT | STMT ;
 
 STMT
-    : DECL_STMT | ASSIGN_STMT | SHOW_STMT
-    | IF_STMT | LOOP_STMT | DOWHILE_STMT | FOR_STMT | SWITCH_STMT
+    : DECL_STMT | ASSIGN_STMT | SHOW_STMT | ASK_STMT
+    | IF_STMT | UNLESS_STMT | LOOP_STMT | UNTIL_STMT | DOWHILE_STMT | FOR_STMT | SWITCH_STMT
     | FUNC_DECL | RET_STMT | BREAK_STMT | CONTINUE_STMT | CALL_STMT
     | error DOLLAR { yyerrok; }
     ;
@@ -273,6 +273,30 @@ ASSIGN_STMT
 SHOW_STMT
     : SHOW LPAREN EXPR   RPAREN DOLLAR { emit("print %s",$3.place); }
     | SHOW LPAREN STRING RPAREN DOLLAR { emit("print %s",$3); }
+    ;
+
+/* ── Ask (input) ── */
+ASK_STMT
+    : ASK LPAREN IDENTIFIER RPAREN DOLLAR
+        { Entry *e=sym_get($3);
+          if(!e){fprintf(stderr,"Err: '%s' undeclared line %d\n",$3,yylineno);error_flag=1;}
+          else emit("input %s",$3); }
+    | ASK LPAREN IDENTIFIER RBRACKET DOLLAR
+        { emit("input %s",$3); }
+    ;
+
+/* ── Unless (reverse if: runs block when condition is FALSE) ── */
+UNLESS_STMT
+    : UNLESS LPAREN BOOLEXPR RPAREN BEGIN_TOK
+        { int fl=new_label();
+          { BPList f; f.start=$3.fs; f.len=$3.fl; bp_patch(f,fl); }
+          emit("L%d:",fl); }
+      STMTLIST END_TOK
+        { int end=new_label(), tl=new_label();
+          emit("goto L%d",end);
+          { BPList t; t.start=$3.ts; t.len=$3.tl; bp_patch(t,tl); }
+          emit("L%d:",tl);
+          emit("L%d:",end); }
     ;
 
 /* ── Boolean (backpatch via BPList stored in bval) ── */
@@ -352,6 +376,22 @@ LOOP_STMT
           emit("goto L%d",cl2);
           { BPList f; f.start=$4.fs; f.len=$4.fl; bp_patch(f,fl); }
           emit("L%d:",fl);
+          if(bl>=0) emit("L%d:",bl); }
+    ;
+
+/* ── UNTIL (loop while condition is FALSE) ── */
+UNTIL_STMT
+    : UNTIL LPAREN
+        { int cl=new_label(); push_cnt(cl); emit("L%d:",cl); }
+      BOOLEXPR RPAREN BEGIN_TOK
+        { int fl=new_label(); push_brk(new_label());
+          { BPList f; f.start=$4.fs; f.len=$4.fl; bp_patch(f,fl); }
+          emit("L%d:",fl); }
+      STMTLIST END_TOK
+        { int cl2=pop_cnt(), bl=pop_brk(), tl=new_label();
+          emit("goto L%d",cl2);
+          { BPList t; t.start=$4.ts; t.len=$4.tl; bp_patch(t,tl); }
+          emit("L%d:",tl);
           if(bl>=0) emit("L%d:",bl); }
     ;
 

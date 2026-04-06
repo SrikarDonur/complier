@@ -65,66 +65,70 @@ extern int yydebug;
     ITERATE = 266,                 /* ITERATE  */
     WHEN = 267,                    /* WHEN  */
     OTHERWISE = 268,               /* OTHERWISE  */
-    BEGIN_TOK = 269,               /* BEGIN_TOK  */
-    END_TOK = 270,                 /* END_TOK  */
-    FUNC = 271,                    /* FUNC  */
-    RET = 272,                     /* RET  */
-    CALL = 273,                    /* CALL  */
-    CONST_TOK = 274,               /* CONST_TOK  */
-    INT_TYPE = 275,                /* INT_TYPE  */
-    FLOAT_TYPE = 276,              /* FLOAT_TYPE  */
-    CHAR_TYPE = 277,               /* CHAR_TYPE  */
-    DOUBLE_TYPE = 278,             /* DOUBLE_TYPE  */
-    LONG_TYPE = 279,               /* LONG_TYPE  */
-    SHORT_TYPE = 280,              /* SHORT_TYPE  */
-    VOID_TYPE = 281,               /* VOID_TYPE  */
-    BOOL_TYPE = 282,               /* BOOL_TYPE  */
-    PLUS = 283,                    /* PLUS  */
-    MINUS = 284,                   /* MINUS  */
-    MULT = 285,                    /* MULT  */
-    DIV = 286,                     /* DIV  */
-    MOD = 287,                     /* MOD  */
-    PLUS_ASN = 288,                /* PLUS_ASN  */
-    MINUS_ASN = 289,               /* MINUS_ASN  */
-    MULT_ASN = 290,                /* MULT_ASN  */
-    DIV_ASN = 291,                 /* DIV_ASN  */
-    MOD_ASN = 292,                 /* MOD_ASN  */
-    BAND_ASN = 293,                /* BAND_ASN  */
-    BOR_ASN = 294,                 /* BOR_ASN  */
-    INC = 295,                     /* INC  */
-    DEC = 296,                     /* DEC  */
-    BAND = 297,                    /* BAND  */
-    BOR = 298,                     /* BOR  */
-    BXOR = 299,                    /* BXOR  */
-    BNOT = 300,                    /* BNOT  */
-    LSHIFT = 301,                  /* LSHIFT  */
-    RSHIFT = 302,                  /* RSHIFT  */
-    AND = 303,                     /* AND  */
-    OR = 304,                      /* OR  */
-    NOT = 305,                     /* NOT  */
-    LT = 306,                      /* LT  */
-    GT = 307,                      /* GT  */
-    LE = 308,                      /* LE  */
-    GE = 309,                      /* GE  */
-    EQ = 310,                      /* EQ  */
-    NE = 311,                      /* NE  */
-    LPAREN = 312,                  /* LPAREN  */
-    RPAREN = 313,                  /* RPAREN  */
-    LBRACKET = 314,                /* LBRACKET  */
-    RBRACKET = 315,                /* RBRACKET  */
-    LBRACE = 316,                  /* LBRACE  */
-    RBRACE = 317,                  /* RBRACE  */
-    COMMA = 318,                   /* COMMA  */
-    DOLLAR = 319,                  /* DOLLAR  */
-    COLON = 320,                   /* COLON  */
-    SWITCH = 321,                  /* SWITCH  */
-    CASE_TOK = 322,                /* CASE_TOK  */
-    DEFAULT_TOK = 323,             /* DEFAULT_TOK  */
-    BREAK_TOK = 324,               /* BREAK_TOK  */
-    CONTINUE_TOK = 325,            /* CONTINUE_TOK  */
-    SIZEOF = 326,                  /* SIZEOF  */
-    UMINUS = 327,                  /* UMINUS  */
-    LOWER_THAN_OTHERWISE = 328     /* LOWER_THAN_OTHERWISE  */
+    UNLESS = 269,                  /* UNLESS  */
+    UNTIL = 270,                   /* UNTIL  */
+    INPUT = 271,                   /* INPUT  */
+    ASK = 272,                     /* ASK  */
+    BEGIN_TOK = 273,               /* BEGIN_TOK  */
+    END_TOK = 274,                 /* END_TOK  */
+    FUNC = 275,                    /* FUNC  */
+    RET = 276,                     /* RET  */
+    CALL = 277,                    /* CALL  */
+    CONST_TOK = 278,               /* CONST_TOK  */
+    INT_TYPE = 279,                /* INT_TYPE  */
+    FLOAT_TYPE = 280,              /* FLOAT_TYPE  */
+    CHAR_TYPE = 281,               /* CHAR_TYPE  */
+    DOUBLE_TYPE = 282,             /* DOUBLE_TYPE  */
+    LONG_TYPE = 283,               /* LONG_TYPE  */
+    SHORT_TYPE = 284,              /* SHORT_TYPE  */
+    VOID_TYPE = 285,               /* VOID_TYPE  */
+    BOOL_TYPE = 286,               /* BOOL_TYPE  */
+    PLUS = 287,                    /* PLUS  */
+    MINUS = 288,                   /* MINUS  */
+    MULT = 289,                    /* MULT  */
+    DIV = 290,                     /* DIV  */
+    MOD = 291,                     /* MOD  */
+    PLUS_ASN = 292,                /* PLUS_ASN  */
+    MINUS_ASN = 293,               /* MINUS_ASN  */
+    MULT_ASN = 294,                /* MULT_ASN  */
+    DIV_ASN = 295,                 /* DIV_ASN  */
+    MOD_ASN = 296,                 /* MOD_ASN  */
+    BAND_ASN = 297,                /* BAND_ASN  */
+    BOR_ASN = 298,                 /* BOR_ASN  */
+    INC = 299,                     /* INC  */
+    DEC = 300,                     /* DEC  */
+    BAND = 301,                    /* BAND  */
+    BOR = 302,                     /* BOR  */
+    BXOR = 303,                    /* BXOR  */
+    BNOT = 304,                    /* BNOT  */
+    LSHIFT = 305,                  /* LSHIFT  */
+    RSHIFT = 306,                  /* RSHIFT  */
+    AND = 307,                     /* AND  */
+    OR = 308,                      /* OR  */
+    NOT = 309,                     /* NOT  */
+    LT = 310,                      /* LT  */
+    GT = 311,                      /* GT  */
+    LE = 312,                      /* LE  */
+    GE = 313,                      /* GE  */
+    EQ = 314,                      /* EQ  */
+    NE = 315,                      /* NE  */
+    LPAREN = 316,                  /* LPAREN  */
+    RPAREN = 317,                  /* RPAREN  */
+    LBRACKET = 318,                /* LBRACKET  */
+    RBRACKET = 319,                /* RBRACKET  */
+    LBRACE = 320,                  /* LBRACE  */
+    RBRACE = 321,                  /* RBRACE  */
+    COMMA = 322,                   /* COMMA  */
+    DOLLAR = 323,                  /* DOLLAR  */
+    COLON = 324,                   /* COLON  */
+    SWITCH = 325,                  /* SWITCH  */
+    CASE_TOK = 326,                /* CASE_TOK  */
+    DEFAULT_TOK = 327,             /* DEFAULT_TOK  */
+    BREAK_TOK = 328,               /* BREAK_TOK  */
+    CONTINUE_TOK = 329,            /* CONTINUE_TOK  */
+    SIZEOF = 330,                  /* SIZEOF  */
+    UMINUS = 331,                  /* UMINUS  */
+    LOWER_THAN_OTHERWISE = 332     /* LOWER_THAN_OTHERWISE  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -144,66 +148,70 @@ extern int yydebug;
 #define ITERATE 266
 #define WHEN 267
 #define OTHERWISE 268
-#define BEGIN_TOK 269
-#define END_TOK 270
-#define FUNC 271
-#define RET 272
-#define CALL 273
-#define CONST_TOK 274
-#define INT_TYPE 275
-#define FLOAT_TYPE 276
-#define CHAR_TYPE 277
-#define DOUBLE_TYPE 278
-#define LONG_TYPE 279
-#define SHORT_TYPE 280
-#define VOID_TYPE 281
-#define BOOL_TYPE 282
-#define PLUS 283
-#define MINUS 284
-#define MULT 285
-#define DIV 286
-#define MOD 287
-#define PLUS_ASN 288
-#define MINUS_ASN 289
-#define MULT_ASN 290
-#define DIV_ASN 291
-#define MOD_ASN 292
-#define BAND_ASN 293
-#define BOR_ASN 294
-#define INC 295
-#define DEC 296
-#define BAND 297
-#define BOR 298
-#define BXOR 299
-#define BNOT 300
-#define LSHIFT 301
-#define RSHIFT 302
-#define AND 303
-#define OR 304
-#define NOT 305
-#define LT 306
-#define GT 307
-#define LE 308
-#define GE 309
-#define EQ 310
-#define NE 311
-#define LPAREN 312
-#define RPAREN 313
-#define LBRACKET 314
-#define RBRACKET 315
-#define LBRACE 316
-#define RBRACE 317
-#define COMMA 318
-#define DOLLAR 319
-#define COLON 320
-#define SWITCH 321
-#define CASE_TOK 322
-#define DEFAULT_TOK 323
-#define BREAK_TOK 324
-#define CONTINUE_TOK 325
-#define SIZEOF 326
-#define UMINUS 327
-#define LOWER_THAN_OTHERWISE 328
+#define UNLESS 269
+#define UNTIL 270
+#define INPUT 271
+#define ASK 272
+#define BEGIN_TOK 273
+#define END_TOK 274
+#define FUNC 275
+#define RET 276
+#define CALL 277
+#define CONST_TOK 278
+#define INT_TYPE 279
+#define FLOAT_TYPE 280
+#define CHAR_TYPE 281
+#define DOUBLE_TYPE 282
+#define LONG_TYPE 283
+#define SHORT_TYPE 284
+#define VOID_TYPE 285
+#define BOOL_TYPE 286
+#define PLUS 287
+#define MINUS 288
+#define MULT 289
+#define DIV 290
+#define MOD 291
+#define PLUS_ASN 292
+#define MINUS_ASN 293
+#define MULT_ASN 294
+#define DIV_ASN 295
+#define MOD_ASN 296
+#define BAND_ASN 297
+#define BOR_ASN 298
+#define INC 299
+#define DEC 300
+#define BAND 301
+#define BOR 302
+#define BXOR 303
+#define BNOT 304
+#define LSHIFT 305
+#define RSHIFT 306
+#define AND 307
+#define OR 308
+#define NOT 309
+#define LT 310
+#define GT 311
+#define LE 312
+#define GE 313
+#define EQ 314
+#define NE 315
+#define LPAREN 316
+#define RPAREN 317
+#define LBRACKET 318
+#define RBRACKET 319
+#define LBRACE 320
+#define RBRACE 321
+#define COMMA 322
+#define DOLLAR 323
+#define COLON 324
+#define SWITCH 325
+#define CASE_TOK 326
+#define DEFAULT_TOK 327
+#define BREAK_TOK 328
+#define CONTINUE_TOK 329
+#define SIZEOF 330
+#define UMINUS 331
+#define LOWER_THAN_OTHERWISE 332
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
@@ -216,7 +224,7 @@ union YYSTYPE
     struct { int ts; int tl; int fs; int fl; }  bval;   /* true/false list as (start,len) */
     int ival;
 
-#line 220 "y.tab.h"
+#line 228 "y.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
